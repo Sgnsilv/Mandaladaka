@@ -1,198 +1,193 @@
-# Eng-de-Software-UFRN
+# Mandaladaka
 
+Sistema web de gerenciamento de restaurantes, desenvolvido como projeto acadêmico da disciplina de Engenharia de Software da Universidade Federal do Rio Grande do Norte (UFRN).
 
+O projeto tem como objetivo auxiliar na organização de mesas, pedidos, comandas e cardápios, centralizando as operações de atendimento e cozinha em uma única aplicação.
 
-## 📊 Relatórios
+**Next.js · React · TypeScript · Python · Flask · MySQL**
 
-➡️ [Relatório Testes unitários](RELATORIO_TESTES_UNITARIOS.md)
+## Funcionalidades
 
+- Autenticação de usuários.
+- Gerenciamento de mesas e ocupação.
+- Visualização do cardápio por categorias.
+- Criação e gerenciamento de pedidos.
+- Acompanhamento do status de preparo.
+- Visualização de comandas.
+- Gerenciamento de produtos e usuários.
+- Interface de pagamento.
 
-➡️ [Diagrama de classes de domínio (core)](Diagrams/core_domain.png)
+## Telas da aplicação
 
-
-➡️ [Diagrama de classes de domínio (core) [Código]](Diagrams/DIAGRAMA_CORE_DOMAIN.md)
-
-
-➡️ [Relatório de princípios de projeto](RELATORIO_DE_PRINCIPIOS_DE_PROJETO.md)
-
-
-## Índice
-
-- [Sobre o Projeto](#sobre-o-projeto)
-  - [Título](#título)
-  - [Descrição](#descrição)
-  - [Telas da Aplicação](#telas-da-aplicação)
-  - [Tecnologias e Arquitetura](#tecnologias-e-arquitetura)
-- [Modelagem e Diagramas UML](#modelagem-e-diagramas-uml)
-- [Componentes](#componentes)
-- [Como clonar ou baixar](#como-clonar-ou-baixar)
-- [Como Executar](#como-executar)
-- [Estrutura do Projeto](#estrutura-do-projeto)
-- [Licença](#licença)
-
-## Sobre o Projeto
-
-### Título
-Mandaladaka
-
-### Descrição
-Um AppWeb de gerenciamento de restaurante para auxiliar na organização de mesas, pedidos e ítens disponíveis no estoque/cardápio.
-
-### Telas da Aplicação
-
-| Login | Lista de Mesas | Cardápio (Menu) |
+| Login | Lista de mesas | Cardápio |
 | :---: | :---: | :---: |
-| ![Tela de login](docs/screenshots/tela-login.png) | ![Tela de lista de mesas](docs/screenshots/tela-mesas.png) | ![Tela do cardápio](docs/screenshots/tela-menu.png) |
+| ![Login](docs/screenshots/tela-login.png) | ![Mesas](docs/screenshots/tela-mesas.png) | ![Cardápio](docs/screenshots/tela-menu.png) |
 
-| Pedidos Pendentes | Comandas | Pagamentos
-| :---: | :---: | :---:
-| ![Tela do painel de pedidos](docs/screenshots/tela-pedidos.png) | ![Tela de comandas](docs/screenshots/tela-comandas.png) | ![Tela de pagamento](docs/screenshots/tela-pagamento.png)
+| Pedidos pendentes | Comandas | Pagamentos |
+| :---: | :---: | :---: |
+| ![Pedidos](docs/screenshots/tela-pedidos.png) | ![Comandas](docs/screenshots/tela-comandas.png) | ![Pagamentos](docs/screenshots/tela-pagamento.png) |
 
+## Tecnologias utilizadas
 
-### Tecnologias e Arquitetura
+| Camada | Tecnologias |
+|---|---|
+| Frontend | Next.js, React, TypeScript, CSS Modules |
+| Backend | Python, Flask |
+| Banco de dados | MySQL |
+| Comunicação | API REST |
+| Autenticação | JWT |
+| Testes | Pytest |
+| Automação | Makefile |
+| Modelagem | UML |
 
-O sistema é dividido em duas partes principais (backend e frontend) que se comunicam via API REST.
+## Arquitetura
 
-| Área | Tecnologia | Propósito |
-| :--- | :--- | :--- |
-| **Backend** | `Python` + `Flask` | API REST |
-| | `Arquitetura Hexagonal` | Isolamento da lógica de negócio |
-| | `MySQL` | Banco de dados relacional |
-| **Frontend**| `Next.js` + `React` | Interface do usuário (Web App) |
-| | `TypeScript` | Tipagem e segurança no código |
-| | `App Router` | Roteamento baseado em pastas |
-| | `CSS Modules` | Estilização escopada |
+A aplicação é dividida em frontend e backend, que se comunicam por meio de uma API REST.
 
-#### Backend (API - Flask)
-O backend utiliza a **Arquitetura Hexagonal (Portas e Adaptadores)**. O objetivo é isolar o "núcleo" da aplicação (lógica de negócio) do "mundo exterior" (Flask, MySQL).
+### Backend
 
-* **O Núcleo (`src/domain`):** Contém a lógica de negócio pura (Modelos e Casos de Uso).
-* **As Portas (`src/domain/ports.py`):** São interfaces (contratos) que o Núcleo define.
-* **Os Adaptadores (`src/adapters`):** São as implementações concretas (Flask, MySQL) que se conectam às Portas.
+O backend utiliza a **Arquitetura Hexagonal (Portas e Adaptadores)**, com o objetivo de separar as regras de negócio das dependências de infraestrutura.
 
-*(Para mais detalhes, veja o `backend/README.md`)*
+- **Domínio:** entidades, modelos e regras de negócio.
+- **Casos de uso:** operações e comportamentos da aplicação.
+- **Portas:** contratos que definem as interfaces utilizadas pelo domínio.
+- **Adaptadores:** implementações responsáveis pela comunicação HTTP e persistência de dados.
+- **Injeção de dependências:** integração entre casos de uso e implementações concretas.
 
-#### Frontend (Web App - Next.js)
-O frontend utiliza **Next.js 13+** com o **App Router**.
+Documentação complementar:
 
-* **`src/app/` (Roteamento):** O núcleo da aplicação. Cada pasta dentro de `app` se torna uma rota na URL.
-* **`page.tsx` (UI):** Define a interface do usuário (UI) para uma rota específica.
-* **`layout.tsx` (Layout):** Define uma UI compartilhada (como a `Sidebar` e o `Header`).
-* **`src/components/` (Componentes):** Contém componentes React reutilizáveis.
+- [Arquitetura do backend](backend/README.md)
+- [Documentação da API REST](backend/API_DOC.md)
 
-*(Para mais detalhes, veja o `frontend/README.md`)*
+### Frontend
 
-## Modelagem e Diagramas UML
+O frontend foi desenvolvido utilizando Next.js com App Router, React e TypeScript.
 
-A arquitetura e o comportamento do sistema foram modelados utilizando diagramas UML para garantir clareza e consistência no desenvolvimento.
+A organização da interface utiliza roteamento baseado em arquivos, componentes reutilizáveis, layouts compartilhados e estilização com CSS Modules.
 
-- **Diagrama de Classes:** Detalha a estrutura estática, as classes e seus relacionamentos.
-- **Diagrama de Casos de Uso:** Mostra as funcionalidades do sistema pela perspectiva dos usuários (Atores).
+- [Documentação do frontend](frontend/frontend.md)
 
-Os diagramas visuais estão localizados na pasta `Diagrams` e a documentação detalhada sobre eles pode ser encontrada no arquivo `Diagramas.md`.
+## Modelagem e documentação
 
-## Componentes
+Durante o desenvolvimento, foram aplicados conceitos de engenharia de software, incluindo levantamento de requisitos, histórias de usuário, modelagem UML, princípios de projeto e testes automatizados.
+
+### Diagramas e requisitos
+
+- [Documentação dos diagramas UML](Diagramas.md)
+- [Diagrama de classes do domínio](Diagrams/core_domain.png)
+- [Código do diagrama de classes](Diagrams/DIAGRAMA_CORE_DOMAIN.md)
+- [Backlog e histórias de usuário](backlog_user_stories.md)
+
+### Relatórios técnicos
+
+- [Relatório de princípios de projeto](RELATORIO_DE_PRINCIPIOS_DE_PROJETO.md)
+- [Relatório de testes unitários](RELATORIO_TESTES_UNITARIOS.md)
+
+## Testes automatizados
+
+Os testes unitários foram desenvolvidos com Pytest, com foco inicial na entidade `Order` e em suas regras de negócio:
+
+- Transições de status.
+- Adição e remoção de itens.
+- Cálculo do valor total.
+- Validação de operações inválidas.
+- Tratamento de exceções.
+
+Conforme registrado no relatório de testes do projeto:
+
+| Métrica | Resultado |
+|---|---:|
+| Testes aprovados | 17 |
+| Cobertura da entidade Order | 100% |
+| Cobertura geral | 12% |
+
+## Estrutura do projeto
+
+```text
+Mandaladaka/
+├── backend/
+├── frontend/
+├── database/
+├── docs/
+│   └── screenshots/
+├── Diagrams/
+├── Makefile
+├── config.mk.example
+├── Diagramas.md
+├── backlog_user_stories.md
+├── RELATORIO_DE_PRINCIPIOS_DE_PROJETO.md
+├── RELATORIO_TESTES_UNITARIOS.md
+├── LICENSE
+└── README.md
+```
+
+## Como executar
+
+### Pré-requisitos
+
+- Python
+- Node.js e npm
+- MySQL
+- GNU Make
+- Git
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/Sgnsilv/Mandaladaka.git
+cd Mandaladaka
+```
+
+### 2. Configurar o ambiente
+
+```bash
+cp config.mk.example config.mk
+```
+
+Edite o arquivo `config.mk` com as configurações locais do ambiente e do banco de dados.
+
+### 3. Instalar as dependências
+
+```bash
+make install-all
+```
+
+### 4. Inicializar o banco de dados
+
+Na primeira execução, crie e popule as tabelas:
+
+```bash
+make init-db
+```
+
+### 5. Iniciar a aplicação
+
+Em um terminal, execute o backend:
+
+```bash
+make run-back
+```
+
+Em outro terminal, execute o frontend:
+
+```bash
+make run-front
+```
+
+## Contexto acadêmico
+
+O Mandaladaka foi desenvolvido com finalidade educacional, buscando aplicar na prática os conceitos estudados na disciplina de Engenharia de Software.
+
+O projeto contempla diferentes etapas do desenvolvimento de software, desde a definição de requisitos e modelagem do domínio até a implementação, integração, documentação e testes.
+
+## Equipe
+
 - Gabriel Sebastião do Nascimento Neto
 - Sara Gabrielly do Nascimento Silva
 - Icaro Bruno Silbe Cortês
 
-## Como clonar ou baixar
-
-Você pode obter este repositório de três formas:
-
-### Clonar via HTTPS
-
-```bash
-git clone [https://github.com/gabriel26077/Mandaladaka](https://github.com/gabriel26077/Mandaladaka)
-```
-
-Isso criará uma cópia local do repositório em sua máquina.
-
-### Clonar via SSH
-
-Se você já configurou sua chave SSH no GitHub, pode clonar usando:
-
-```bash
-git clone git@github.com:gabriel26077/Mandaladaka.git
-```
-
-Isso criará uma cópia local do repositório em sua máquina.
-
-### Baixar como ZIP
-
-1. Acesse a página do repositório no GitHub:
-   [https://github.com/gabriel26077/Mandaladaka](https://github.com/gabriel26077/Mandaladaka)
-2. Clique no botão **Code** (verde).
-3. Selecione **Download ZIP**.
-4. Extraia o arquivo ZIP para o local desejado em seu computador.
-
-## Como Executar
-
-Este projeto utiliza `make` para automatizar o processo de instalação e execução.
-
-**Pré-requisito:** Você precisa ter o `make` instalado em seu sistema.
-
-Siga os passos abaixo:
-
-1.  **Configurar o ambiente:**
-    Primeiro, copie o arquivo de exemplo `config.mk.example` para um novo arquivo chamado `config.mk`.
-
-    ```bash
-    cp config.mk.example config.mk
-    ```
-
-    Em seguida, edite o `config.mk` com suas configurações locais (senhas de banco, chaves de API, etc.).
-
-2.  **Instalar dependências:**
-    Execute o comando abaixo para instalar todas as dependências do backend (Flask) e do frontend (Next.js).
-
-    ```bash
-    make install-all
-    ```
-
-3.  **Inicializar o Banco de Dados:**
-    (Opcional, execute na primeira vez ou se precisar resetar o banco)
-    Este comando irá criar as tabelas e popular o banco de dados.
-
-    ```bash
-    make init-db
-    ```
-
-4.  **Rodar os serviços:**
-    Você precisará de dois terminais abertos.
-
-    - No **primeiro terminal**, inicie o backend:
-      ```bash
-      make run-back
-      ```
-
-    - No **segundo terminal**, inicie o frontend:
-      ```bash
-      make run-front
-      ```
-
-Para encerrar os serviços, pressione `Ctrl+C` em cada um dos terminais.
-
-## Estrutura do Projeto
-
-```
-Mandaladaka/
-├── Makefile                 # Arquivo de automação 'make' para build, run e install.
-├── config.mk                # Arquivo de configuração local (ignorado pelo git).
-├── config.mk.example        # Exemplo de arquivo de configuração.
-├── LICENSE                  # Licença MIT do projeto.
-├── README.md                # Este arquivo de documentação.
-├── backend/                 # Contém o código-fonte do backend (Flask).
-├── frontend/                # Contém o código-fonte do frontend (Next.js).
-├── database/                # Contém os scripts SQL para criação e população do banco.
-├── docs/                    # Documentação e imagens
-│   └── screenshots/         # Screenshots da aplicação
-├── Diagrams/                # Contém os arquivos de imagem dos diagramas UML.
-├── Diagramas.md             # Documentação detalhada dos diagramas UML.
-├── backlog_user_stories.md  # Documento com o backlog e histórias de usuário.
-└── 'Relatório de Princípios de projeto.md' # Documentação de arquitetura e design.
-```
+[Repositório original do projeto](https://github.com/gabriel26077/Mandaladaka)
 
 ## Licença
 
-Este projeto está licenciado sob a **Licença MIT**. Veja o arquivo `LICENSE` para mais detalhes.
+Este projeto está licenciado sob a [Licença MIT](LICENSE).
